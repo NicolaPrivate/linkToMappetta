@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una sorpresa dalla Toscana</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Caveat:wght@600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#fff;font-family:Fraunces,Georgia,serif;color:#33291f;min-height:100vh}
+
+  /* Popup */
+  #popup{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:#2a0000;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{background:#8b0000}}
+  .warnung{background:#111;color:#eee;border:2px solid #ff2b2b;max-width:480px;width:100%;font-family:system-ui,sans-serif;box-shadow:0 0 50px #f00;animation:wackel .3s 4}
+  .titel{background:#d50000;color:#fff;font-weight:800;padding:12px 16px}
+  .inhalt{padding:20px}
+  .warnung h2{color:#ff5252;margin-bottom:8px}
+  #log{font:13px/1.7 Consolas,monospace;color:#ffb300;height:7.5em;margin:14px 0;white-space:pre-wrap}
+  .balken{height:10px;background:#333}
+  .balken i{display:block;height:100%;background:#ff1744;width:0;animation:laden 5s linear forwards}
+  #prozent{margin-top:8px;font-size:.9rem}
+  @keyframes laden{to{width:100%}}
+  @keyframes wackel{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+  #mangel{display:none;padding:50px 12px;text-align:center;font-weight:900;color:#ff5252;font-size:clamp(1.4rem,6vw,2rem);animation:wachsen 5s ease-out forwards}
+  .ende #mangel{display:block}
+  .ende .inhalt{display:none}
+  @keyframes wachsen{from{transform:scale(.6)}to{transform:scale(1.15)}}
+  .warnung.ende{overflow:hidden}
+
+  /* Hauptseite */
+  #seite{display:none;background:#f3d27a;min-height:100vh;animation:rein 1s}
+  @keyframes rein{from{opacity:0}}
+  header{text-align:center;padding:36px 16px 0}
+  h1{font-size:clamp(2.2rem,8vw,4.5rem);color:#7a1f2b}
+  header p{font-family:Caveat,cursive;font-size:1.8rem;color:#3f5a2a}
+  .landschaft{display:block;width:100%;height:auto}
+  main{background:#6b7a2f;padding:30px 16px 50px}
+  .speisen{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;margin-bottom:32px}
+  .speisen svg{width:130px;height:130px;background:#fbf3df;border-radius:50%;padding:10px}
+  .box{background:#fffaf0;max-width:640px;margin:auto;padding:36px 28px;border:3px double #7a1f2b;outline:10px solid #fffaf0;text-align:center}
+  #text{line-height:1.8;font-size:1.1rem;white-space:pre-line}
+  .knopf{display:inline-block;margin-top:28px;background:#7a1f2b;color:#fff;text-decoration:none;font-size:1.3rem;font-weight:700;padding:14px 48px;border-radius:40px}
+  .knopf:hover,.knopf:focus-visible{background:#3f5a2a;outline:3px solid #f3d27a}
+  @media (prefers-reduced-motion:reduce){#popup,.warnung,#seite{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="popup" role="alert">
+  <div class="warnung">
+    <div class="titel">⛔ KRITISCHE SICHERHEITSWARNUNG</div>
+    <div id="mangel">Diagnose:<br>akuter Italien-Mangel! 🍝</div>
+    <div class="inhalt">
+      <h2>Schwere Sicherheitsprobleme erkannt!</h2>
+      <p>Bedrohungsstufe: HOCH. Fenster nicht schliessen.</p>
+      <pre id="log"></pre>
+      <div class="balken"><i></i></div>
+      <p id="prozent">Analyse: 0 %</p>
+    </div>
+  </div>
+</div>
+
+<div id="seite">
+  <header>
+    <h1>Benvenuti in Toscana</h1>
+    <p>Buon appetito e la dolce vita!</p>
+  </header>
+
+  <svg class="landschaft" viewBox="0 0 800 220" aria-label="Toskanische Hügel mit Zypressen">
+    <circle cx="640" cy="70" r="42" fill="#e8772e"/>
+    <path d="M0 140Q180 60 400 140T800 110V220H0Z" fill="#a9a13f"/>
+    <g fill="#2f4a26">
+      <ellipse cx="120" cy="105" rx="11" ry="48"/><ellipse cx="148" cy="115" rx="9" ry="36"/>
+      <ellipse cx="520" cy="125" rx="10" ry="42"/>
+    </g>
+    <path d="M250 125v-35h55v35zM305 125V65h22v60z" fill="#e9b978"/>
+    <path d="M245 90l32-20 33 20zM300 65l16-16 16 16z" fill="#a8432a"/>
+    <path d="M0 185Q220 110 460 180T800 160V220H0Z" fill="#6b7a2f"/>
+  </svg>
+
+  <main>
+    <div class="speisen">
+      <svg viewBox="0 0 100 100" aria-label="Pizza">
+        <circle cx="50" cy="50" r="44" fill="#d99a4e"/><circle cx="50" cy="50" r="36" fill="#f4c95d"/>
+        <g fill="#b3261e"><circle cx="35" cy="38" r="8"/><circle cx="64" cy="35" r="8"/><circle cx="62" cy="65" r="8"/><circle cx="36" cy="64" r="8"/></g>
+        <g fill="#3f7a2a"><ellipse cx="50" cy="50" rx="7" ry="4"/><ellipse cx="50" cy="24" rx="4" ry="6"/></g>
+      </svg>
+      <svg viewBox="0 0 100 100" aria-label="Spaghetti">
+        <ellipse cx="50" cy="62" rx="44" ry="24" fill="#cfd8dc"/>
+        <g fill="none" stroke="#e8b83a" stroke-width="4"><ellipse cx="50" cy="56" rx="30" ry="14"/><ellipse cx="44" cy="52" rx="20" ry="12"/><ellipse cx="58" cy="54" rx="20" ry="10"/><ellipse cx="50" cy="48" rx="16" ry="11"/></g>
+        <circle cx="50" cy="44" r="12" fill="#b3261e"/><ellipse cx="54" cy="34" rx="8" ry="4" fill="#3f7a2a"/>
+      </svg>
+      <svg viewBox="0 0 100 100" aria-label="Wein und Trauben">
+        <path d="M18 18h32q2 34-16 36Q16 52 18 18z" fill="none" stroke="#555" stroke-width="3"/>
+        <path d="M20 32h28q-3 19-14 19T20 32z" fill="#7a1f2b"/>
+        <path d="M34 54v30M22 85h24" stroke="#555" stroke-width="3"/>
+        <g fill="#5b2a6e"><circle cx="62" cy="52" r="8"/><circle cx="77" cy="52" r="8"/><circle cx="69" cy="64" r="8"/><circle cx="83" cy="65" r="7"/><circle cx="76" cy="77" r="8"/></g>
+        <path d="M70 45q2-14 16-14-2 14-16 14z" fill="#3f7a2a"/>
+      </svg>
+      <svg viewBox="0 0 100 100" aria-label="Gelato">
+        <path d="M32 52h36L50 94z" fill="#d99a4e"/>
+        <circle cx="38" cy="46" r="15" fill="#9ccc65"/><circle cx="62" cy="46" r="15" fill="#f48fb1"/><circle cx="50" cy="28" r="16" fill="#fff0c2"/>
+      </svg>
+    </div>
+
+    <div class="box">
+      <!-- HIER DEINEN TEXT EINFÜGEN (Zeilenumbrüche werden übernommen) -->
+      <div id="text">Sicherheitsfehler gibt es hier natürlich keine.
+Dafür aber ein phänomenales Weihnachtsgeschenk!
+Ich habe es dir zwar schon letztes Jahr gegeben, aber diesmal ist es <b>besser, schneller und schöner</b>.
+Jetzt kannst du endlich all deine unzähligen Restaurants speichern und mit deinen Liebsten teilen!
+Ich wünsche dir viel Spass mit deiner eigenen Website und vor allem schöne Weihnachten.</div>
+
+      <!-- HIER DEINEN LINK EINFÜGEN: das # ersetzen -->
+      <a class="knopf" href="#" target="_blank" rel="noopener">mapetta</a>
+    </div>
+  </main>
+</div>
+
+<script>
+  const popup = document.getElementById('popup');
+  const log = document.getElementById('log');
+  const zeilen = ['> System wird geprüft ...', '> Verdächtige Aktivität gefunden!', '> Schutzschild ausgefallen!', '> Ursache wird ermittelt ...', '> Diagnose wird erstellt ...'];
+  setTimeout(() => {                       // nach 1 Sek. Warnung zeigen
+    popup.style.display = 'grid';
+    let p = 0, n = 0;
+    log.textContent = zeilen[n++];
+    const t = setInterval(() => {
+      p += 2;
+      document.getElementById('prozent').textContent = 'Analyse: ' + p + ' %';
+      if (p % 22 === 0 && n < zeilen.length) log.textContent += '\n' + zeilen[n++];
+      if (p >= 100) clearInterval(t);
+    }, 100);
+  }, 1000);
+  setTimeout(() => {                       // nach 5 Sek. grosse Diagnose
+    document.querySelector('.warnung').classList.add('ende');
+  }, 6000);
+  setTimeout(() => {                       // 10 Sek. total, dann Toskana
+    popup.style.display = 'none';
+    document.getElementById('seite').style.display = 'block';
+  }, 11000);
+</script>
+</body>
+</html>
