@@ -51,6 +51,12 @@
   @keyframes regenbogen{to{background-position:300%}}
   @keyframes leuchten{from{box-shadow:0 0 8px #ff1493,0 0 16px #ffd700}to{box-shadow:0 0 24px #ff1493,0 0 48px #ffd700,0 0 72px #00e5ff;transform:scale(1.08)}}
   @media (prefers-reduced-motion:reduce){.knopf{animation:none;box-shadow:0 0 24px #ff1493}}
+  /* Fahrt beim Scrollen */
+  #fahrt{height:300vh}
+  .szene{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+  .hinweis{text-align:center;margin-top:8px}
+  .strecke{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
+  .strecke .landschaft{flex:1;min-height:0}
 </style>
 </head>
 <body>
@@ -70,12 +76,15 @@
 </div>
 
 <div id="seite">
-  <header>
+  <section id="fahrt">
+    <div class="szene">
+    <header>
     <h1>Benvenuti in Toscana</h1>
     <p>Buon appetito e la dolce vita!</p>
   </header>
-
-  <svg class="landschaft" viewBox="0 0 800 220" aria-label="Toskanische Hügel mit Zypressen">
+      <p class="hinweis">Nach unten scrollen ⬇</p>
+      <div class="strecke">
+  <svg class="landschaft" preserveAspectRatio="xMidYMax meet" viewBox="0 0 800 220" aria-label="Toskanische Hügel mit Zypressen">
     <circle cx="640" cy="70" r="42" fill="#e8772e"/>
     <path d="M0 140Q180 60 400 140T800 110V220H0Z" fill="#a9a13f"/>
     <g fill="#2f4a26">
@@ -85,7 +94,21 @@
     <path d="M250 125v-35h55v35zM305 125V65h22v60z" fill="#e9b978"/>
     <path d="M245 90l32-20 33 20zM300 65l16-16 16 16z" fill="#a8432a"/>
     <path d="M0 185Q220 110 460 180T800 160V220H0Z" fill="#6b7a2f"/>
-  </svg>
+  <path d="M70 159h150" stroke="#8a5a2b" stroke-width="3"/><circle cx="80" cy="150" r="9" fill="#3f6b25"/><circle cx="83" cy="154" r="4" fill="#5b2a6e"/><circle cx="107" cy="150" r="9" fill="#3f6b25"/><circle cx="110" cy="154" r="4" fill="#5b2a6e"/><circle cx="134" cy="150" r="9" fill="#3f6b25"/><circle cx="137" cy="154" r="4" fill="#5b2a6e"/><circle cx="161" cy="150" r="9" fill="#3f6b25"/><circle cx="164" cy="154" r="4" fill="#5b2a6e"/><circle cx="188" cy="150" r="9" fill="#3f6b25"/><circle cx="191" cy="154" r="4" fill="#5b2a6e"/><circle cx="215" cy="150" r="9" fill="#3f6b25"/><circle cx="218" cy="154" r="4" fill="#5b2a6e"/><path d="M56 176h178" stroke="#8a5a2b" stroke-width="3"/><circle cx="66" cy="167" r="9" fill="#3f6b25"/><circle cx="69" cy="171" r="4" fill="#5b2a6e"/><circle cx="93" cy="167" r="9" fill="#3f6b25"/><circle cx="96" cy="171" r="4" fill="#5b2a6e"/><circle cx="120" cy="167" r="9" fill="#3f6b25"/><circle cx="123" cy="171" r="4" fill="#5b2a6e"/><circle cx="147" cy="167" r="9" fill="#3f6b25"/><circle cx="150" cy="171" r="4" fill="#5b2a6e"/><circle cx="174" cy="167" r="9" fill="#3f6b25"/><circle cx="177" cy="171" r="4" fill="#5b2a6e"/><circle cx="201" cy="167" r="9" fill="#3f6b25"/><circle cx="204" cy="171" r="4" fill="#5b2a6e"/><circle cx="228" cy="167" r="9" fill="#3f6b25"/><circle cx="231" cy="171" r="4" fill="#5b2a6e"/><path d="M42 193h206" stroke="#8a5a2b" stroke-width="3"/><circle cx="52" cy="184" r="9" fill="#3f6b25"/><circle cx="55" cy="188" r="4" fill="#5b2a6e"/><circle cx="79" cy="184" r="9" fill="#3f6b25"/><circle cx="82" cy="188" r="4" fill="#5b2a6e"/><circle cx="106" cy="184" r="9" fill="#3f6b25"/><circle cx="109" cy="188" r="4" fill="#5b2a6e"/><circle cx="133" cy="184" r="9" fill="#3f6b25"/><circle cx="136" cy="188" r="4" fill="#5b2a6e"/><circle cx="160" cy="184" r="9" fill="#3f6b25"/><circle cx="163" cy="188" r="4" fill="#5b2a6e"/><circle cx="187" cy="184" r="9" fill="#3f6b25"/><circle cx="190" cy="188" r="4" fill="#5b2a6e"/><circle cx="214" cy="184" r="9" fill="#3f6b25"/><circle cx="217" cy="188" r="4" fill="#5b2a6e"/><circle cx="241" cy="184" r="9" fill="#3f6b25"/><circle cx="244" cy="188" r="4" fill="#5b2a6e"/><path d="M28 210h234" stroke="#8a5a2b" stroke-width="3"/><circle cx="38" cy="201" r="9" fill="#3f6b25"/><circle cx="41" cy="205" r="4" fill="#5b2a6e"/><circle cx="65" cy="201" r="9" fill="#3f6b25"/><circle cx="68" cy="205" r="4" fill="#5b2a6e"/><circle cx="92" cy="201" r="9" fill="#3f6b25"/><circle cx="95" cy="205" r="4" fill="#5b2a6e"/><circle cx="119" cy="201" r="9" fill="#3f6b25"/><circle cx="122" cy="205" r="4" fill="#5b2a6e"/><circle cx="146" cy="201" r="9" fill="#3f6b25"/><circle cx="149" cy="205" r="4" fill="#5b2a6e"/><circle cx="173" cy="201" r="9" fill="#3f6b25"/><circle cx="176" cy="205" r="4" fill="#5b2a6e"/><circle cx="200" cy="201" r="9" fill="#3f6b25"/><circle cx="203" cy="205" r="4" fill="#5b2a6e"/><circle cx="227" cy="201" r="9" fill="#3f6b25"/><circle cx="230" cy="205" r="4" fill="#5b2a6e"/><circle cx="254" cy="201" r="9" fill="#3f6b25"/><circle cx="257" cy="205" r="4" fill="#5b2a6e"/><path d="M560 149h150" stroke="#8a5a2b" stroke-width="3"/><circle cx="570" cy="140" r="9" fill="#3f6b25"/><circle cx="573" cy="144" r="4" fill="#5b2a6e"/><circle cx="597" cy="140" r="9" fill="#3f6b25"/><circle cx="600" cy="144" r="4" fill="#5b2a6e"/><circle cx="624" cy="140" r="9" fill="#3f6b25"/><circle cx="627" cy="144" r="4" fill="#5b2a6e"/><circle cx="651" cy="140" r="9" fill="#3f6b25"/><circle cx="654" cy="144" r="4" fill="#5b2a6e"/><circle cx="678" cy="140" r="9" fill="#3f6b25"/><circle cx="681" cy="144" r="4" fill="#5b2a6e"/><circle cx="705" cy="140" r="9" fill="#3f6b25"/><circle cx="708" cy="144" r="4" fill="#5b2a6e"/><path d="M546 166h178" stroke="#8a5a2b" stroke-width="3"/><circle cx="556" cy="157" r="9" fill="#3f6b25"/><circle cx="559" cy="161" r="4" fill="#5b2a6e"/><circle cx="583" cy="157" r="9" fill="#3f6b25"/><circle cx="586" cy="161" r="4" fill="#5b2a6e"/><circle cx="610" cy="157" r="9" fill="#3f6b25"/><circle cx="613" cy="161" r="4" fill="#5b2a6e"/><circle cx="637" cy="157" r="9" fill="#3f6b25"/><circle cx="640" cy="161" r="4" fill="#5b2a6e"/><circle cx="664" cy="157" r="9" fill="#3f6b25"/><circle cx="667" cy="161" r="4" fill="#5b2a6e"/><circle cx="691" cy="157" r="9" fill="#3f6b25"/><circle cx="694" cy="161" r="4" fill="#5b2a6e"/><circle cx="718" cy="157" r="9" fill="#3f6b25"/><circle cx="721" cy="161" r="4" fill="#5b2a6e"/><path d="M532 183h206" stroke="#8a5a2b" stroke-width="3"/><circle cx="542" cy="174" r="9" fill="#3f6b25"/><circle cx="545" cy="178" r="4" fill="#5b2a6e"/><circle cx="569" cy="174" r="9" fill="#3f6b25"/><circle cx="572" cy="178" r="4" fill="#5b2a6e"/><circle cx="596" cy="174" r="9" fill="#3f6b25"/><circle cx="599" cy="178" r="4" fill="#5b2a6e"/><circle cx="623" cy="174" r="9" fill="#3f6b25"/><circle cx="626" cy="178" r="4" fill="#5b2a6e"/><circle cx="650" cy="174" r="9" fill="#3f6b25"/><circle cx="653" cy="178" r="4" fill="#5b2a6e"/><circle cx="677" cy="174" r="9" fill="#3f6b25"/><circle cx="680" cy="178" r="4" fill="#5b2a6e"/><circle cx="704" cy="174" r="9" fill="#3f6b25"/><circle cx="707" cy="178" r="4" fill="#5b2a6e"/><circle cx="731" cy="174" r="9" fill="#3f6b25"/><circle cx="734" cy="178" r="4" fill="#5b2a6e"/><path d="M518 200h234" stroke="#8a5a2b" stroke-width="3"/><circle cx="528" cy="191" r="9" fill="#3f6b25"/><circle cx="531" cy="195" r="4" fill="#5b2a6e"/><circle cx="555" cy="191" r="9" fill="#3f6b25"/><circle cx="558" cy="195" r="4" fill="#5b2a6e"/><circle cx="582" cy="191" r="9" fill="#3f6b25"/><circle cx="585" cy="195" r="4" fill="#5b2a6e"/><circle cx="609" cy="191" r="9" fill="#3f6b25"/><circle cx="612" cy="195" r="4" fill="#5b2a6e"/><circle cx="636" cy="191" r="9" fill="#3f6b25"/><circle cx="639" cy="195" r="4" fill="#5b2a6e"/><circle cx="663" cy="191" r="9" fill="#3f6b25"/><circle cx="666" cy="195" r="4" fill="#5b2a6e"/><circle cx="690" cy="191" r="9" fill="#3f6b25"/><circle cx="693" cy="195" r="4" fill="#5b2a6e"/><circle cx="717" cy="191" r="9" fill="#3f6b25"/><circle cx="720" cy="195" r="4" fill="#5b2a6e"/><circle cx="744" cy="191" r="9" fill="#3f6b25"/><circle cx="747" cy="195" r="4" fill="#5b2a6e"/><path id="weg" d="M0 140Q180 60 400 140T800 110" fill="none" stroke="#d8c9a3" stroke-width="6"/><g id="auto">
+        <g fill="#f1c27d"><circle cx="88" cy="36" r="15"/><circle cx="128" cy="36" r="15"/></g>
+        <path d="M73 34q3-22 30-10l-4 8q-12-8-26 2z" fill="#4a2c17"/><path d="M113 32q6-24 31-5v8q-14-12-31-3z" fill="#222"/>
+        <g fill="#222"><circle cx="94" cy="36" r="2.5"/><circle cx="134" cy="36" r="2.5"/></g>
+        <path d="M91 43q5 4 10 0M131 43q5 4 10 0" stroke="#7a1f2b" stroke-width="2" fill="none"/>
+        <path d="M76 60v-6q12-10 24 0v6zM116 60v-6q12-10 24 0v6z" fill="#fff"/>
+        <path d="M152 60l-8-28" stroke="#444" stroke-width="5"/>
+        <path d="M12 92V68q4-10 30-10h120q42 4 46 22v12z" fill="#1565c0"/>
+        <path d="M14 76h192" stroke="#fff" stroke-width="3"/>
+        <circle cx="201" cy="70" r="6" fill="#ffe082"/>
+        <g fill="#222" stroke="#ddd" stroke-width="7"><circle cx="54" cy="93" r="19"/><circle cx="168" cy="93" r="19"/></g>
+      </g></svg>
+      </div>
+    </div>
+  </section>
 
   <main>
     <div class="speisen">
@@ -147,7 +170,26 @@ Ich wünsche dir viel Spass mit deiner eigenen Website und vor allem schöne Wei
   setTimeout(() => {                       // 10 Sek. total, dann Toskana
     popup.style.display = 'none';
     document.getElementById('seite').style.display = 'block';
+    fahren();
   }, 11000);
+
+  const fahrt = document.getElementById('fahrt');
+  const auto = document.getElementById('auto');
+  const weg = document.getElementById('weg');
+  function fahren() {                      // Auto fährt beim Scrollen über die Hügel
+    const strecke = fahrt.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -fahrt.getBoundingClientRect().top / strecke));
+    const lang = weg.getTotalLength();
+    if (!lang) return;
+    const l = lang * (0.04 + p * 0.92);
+    const a = weg.getPointAtLength(l - 4), b = weg.getPointAtLength(l + 4);
+    const winkel = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    const m = weg.getPointAtLength(l);
+    const k = innerWidth < 600 ? 0.42 : 0.28;   // Grösse des Autos
+    auto.setAttribute('transform', `translate(${m.x} ${m.y}) rotate(${winkel}) scale(${k}) translate(-110 -112)`);
+  }
+  addEventListener('scroll', fahren);
+  addEventListener('resize', fahren);
 </script>
 </body>
 </html>
