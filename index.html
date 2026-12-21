@@ -12,7 +12,7 @@
     font-family: Fraunces, Georgia, serif;
     color: #33291f;
     min-height: 100svh;
-    overflow-x: clip; /* verhindert horizontales Wackeln auf Mobile */
+    overflow-x: clip;
   }
 
   /* Popup */
@@ -68,13 +68,13 @@
   @keyframes wachsen { from { transform: scale(.7); } to { transform: scale(1.08); } }
   .warnung.ende { overflow: hidden; }
 
-  /* Hauptseite */
+  /* Hauptseite (Mobile-first) */
   #seite { display: none; background: #f3d27a; min-height: 100svh; animation: rein 1s; }
   @keyframes rein { from { opacity: 0; } }
 
-  header { text-align: center; padding: max(28px, env(safe-area-inset-top)) 16px 0; }
-  h1 { font-size: clamp(2rem, 9vw, 4.5rem); line-height: 1.05; color: #7a1f2b; }
-  header p { font-family: Caveat, cursive; font-size: clamp(1.4rem, 5.5vw, 1.8rem); color: #3f5a2a; margin-top: 4px; }
+  header { text-align: center; padding: max(20px, env(safe-area-inset-top)) 14px 0; }
+  h1 { font-size: clamp(1.85rem, 8.8vw, 3.4rem); line-height: 1.05; color: #7a1f2b; }
+  header p { font-family: Caveat, cursive; font-size: clamp(1.35rem, 5.6vw, 1.8rem); color: #3f5a2a; margin-top: 4px; }
 
   /* Fahrt beim Scrollen */
   #fahrt { height: 260svh; }
@@ -88,75 +88,72 @@
   }
   .hinweis {
     text-align: center;
-    margin-top: 10px;
-    font-size: clamp(.9rem, 3.5vw, 1rem);
+    margin-top: 8px;
+    font-size: .92rem;
     color: #3f5a2a;
     animation: wippen 1.6s ease-in-out infinite;
   }
   @keyframes wippen { 50% { transform: translateY(5px); } }
+
   .strecke {
     position: relative;
     flex: 1;
     min-height: 0;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+    align-items: flex-end;
   }
   .landschaft {
     display: block;
     width: 100%;
-    height: auto;
-    max-height: 62svh;
-    overflow: visible; /* damit das Auto oben nicht abgeschnitten wird */
+    height: 100%;
+    max-height: 76svh;
+    overflow: visible;
   }
 
   /* Inhalt */
   main {
     background: #6b7a2f;
-    padding: 32px 16px max(48px, env(safe-area-inset-bottom));
+    padding: 28px 14px max(48px, env(safe-area-inset-bottom));
   }
   .speisen {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(10px, 3vw, 24px);
-    max-width: 640px;
-    margin: 0 auto 32px;
-    justify-items: center;
+    grid-template-columns: repeat(2, minmax(0, 118px));
+    justify-content: center;
+    gap: 16px;
+    margin: 0 auto 28px;
   }
   .speisen svg {
     width: 100%;
-    max-width: 130px;
     aspect-ratio: 1;
     background: #fbf3df;
     border-radius: 50%;
-    padding: clamp(6px, 2vw, 10px);
+    padding: 8px;
   }
 
   .box {
     background: #fffaf0;
-    max-width: 640px;
+    max-width: 520px;
     margin: auto;
-    padding: clamp(24px, 6vw, 36px) clamp(18px, 5vw, 28px);
+    padding: 24px 18px;
     border: 3px double #7a1f2b;
-    box-shadow: 0 0 0 6px #fffaf0; /* statt outline, verhindert Mobile-Overflow */
+    box-shadow: 0 0 0 5px #fffaf0;
     text-align: center;
   }
   #text {
-    line-height: 1.75;
-    font-size: clamp(.98rem, 3.8vw, 1.1rem);
+    line-height: 1.72;
+    font-size: 1rem;
     white-space: pre-line;
   }
 
-  /* Kitschig leuchtender Button */
   .knopf {
     display: inline-block;
     max-width: 100%;
-    margin-top: 26px;
+    margin-top: 24px;
     color: #fff;
     text-decoration: none;
-    font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+    font-size: 1.18rem;
     font-weight: 700;
-    padding: 13px clamp(24px, 8vw, 48px);
+    padding: 13px 34px;
     border-radius: 40px;
     background: linear-gradient(90deg, #ff1493, #ffd700, #00e5ff, #ff1493);
     background-size: 300%;
@@ -175,13 +172,6 @@
   @keyframes leuchten {
     from { box-shadow: 0 0 8px #ff1493, 0 0 16px #ffd700; transform: scale(1); }
     to { box-shadow: 0 0 22px #ff1493, 0 0 42px #ffd700, 0 0 64px #00e5ff; transform: scale(1.05); }
-  }
-
-  /* Handy-Optimierung */
-  @media (max-width: 520px) {
-    .speisen { grid-template-columns: repeat(2, minmax(0, 110px)); justify-content: center; gap: 16px; }
-    .box { box-shadow: 0 0 0 5px #fffaf0; }
-    #fahrt { height: 220svh; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -215,36 +205,79 @@
       </header>
       <p class="hinweis">Nach unten scrollen ⬇</p>
       <div class="strecke">
-        <svg class="landschaft" preserveAspectRatio="xMidYMax meet" viewBox="0 0 800 220" aria-label="Toskanische Hügel mit Zypressen">
-          <circle cx="640" cy="70" r="42" fill="#e8772e"/>
-          <path d="M0 140Q180 60 400 140T800 110V220H0Z" fill="#a9a13f"/>
+        <!-- Hochformat-ViewBox für Handy: ausgeprägter Kurvenweg von links nach rechts -->
+        <svg class="landschaft" preserveAspectRatio="xMidYMax meet" viewBox="0 0 420 340" aria-label="Kurvige Toskana-Strasse von links nach rechts">
+          <circle cx="345" cy="54" r="34" fill="#e8772e"/>
+
+          <!-- Hügel-Schichten -->
+          <path d="M0 120 Q110 75 220 118 T420 105 V340 H0 Z" fill="#a9a13f"/>
+          <path d="M0 190 Q140 140 270 195 T420 180 V340 H0 Z" fill="#899237"/>
+          <path d="M0 265 Q120 225 250 270 T420 250 V340 H0 Z" fill="#6b7a2f"/>
+
+          <!-- Zypressen & Villa -->
           <g fill="#2f4a26">
-            <ellipse cx="120" cy="105" rx="11" ry="48"/><ellipse cx="148" cy="115" rx="9" ry="36"/>
-            <ellipse cx="520" cy="125" rx="10" ry="42"/>
+            <ellipse cx="56" cy="96" rx="8" ry="34"/>
+            <ellipse cx="76" cy="105" rx="6.5" ry="26"/>
+            <ellipse cx="295" cy="112" rx="7.5" ry="30"/>
           </g>
-          <path d="M250 125v-35h55v35zM305 125V65h22v60z" fill="#e9b978"/>
-          <path d="M245 90l32-20 33 20zM300 65l16-16 16 16z" fill="#a8432a"/>
-          <path d="M0 185Q220 110 460 180T800 160V220H0Z" fill="#6b7a2f"/>
-          <path d="M70 159h150" stroke="#8a5a2b" stroke-width="3"/><circle cx="80" cy="150" r="9" fill="#3f6b25"/><circle cx="83" cy="154" r="4" fill="#5b2a6e"/><circle cx="107" cy="150" r="9" fill="#3f6b25"/><circle cx="110" cy="154" r="4" fill="#5b2a6e"/><circle cx="134" cy="150" r="9" fill="#3f6b25"/><circle cx="137" cy="154" r="4" fill="#5b2a6e"/><circle cx="161" cy="150" r="9" fill="#3f6b25"/><circle cx="164" cy="154" r="4" fill="#5b2a6e"/><circle cx="188" cy="150" r="9" fill="#3f6b25"/><circle cx="191" cy="154" r="4" fill="#5b2a6e"/><circle cx="215" cy="150" r="9" fill="#3f6b25"/><circle cx="218" cy="154" r="4" fill="#5b2a6e"/>
-          <path d="M56 176h178" stroke="#8a5a2b" stroke-width="3"/><circle cx="66" cy="167" r="9" fill="#3f6b25"/><circle cx="69" cy="171" r="4" fill="#5b2a6e"/><circle cx="93" cy="167" r="9" fill="#3f6b25"/><circle cx="96" cy="171" r="4" fill="#5b2a6e"/><circle cx="120" cy="167" r="9" fill="#3f6b25"/><circle cx="123" cy="171" r="4" fill="#5b2a6e"/><circle cx="147" cy="167" r="9" fill="#3f6b25"/><circle cx="150" cy="171" r="4" fill="#5b2a6e"/><circle cx="174" cy="167" r="9" fill="#3f6b25"/><circle cx="177" cy="171" r="4" fill="#5b2a6e"/><circle cx="201" cy="167" r="9" fill="#3f6b25"/><circle cx="204" cy="171" r="4" fill="#5b2a6e"/><circle cx="228" cy="167" r="9" fill="#3f6b25"/><circle cx="231" cy="171" r="4" fill="#5b2a6e"/>
-          <path d="M42 193h206" stroke="#8a5a2b" stroke-width="3"/><circle cx="52" cy="184" r="9" fill="#3f6b25"/><circle cx="55" cy="188" r="4" fill="#5b2a6e"/><circle cx="79" cy="184" r="9" fill="#3f6b25"/><circle cx="82" cy="188" r="4" fill="#5b2a6e"/><circle cx="106" cy="184" r="9" fill="#3f6b25"/><circle cx="109" cy="188" r="4" fill="#5b2a6e"/><circle cx="133" cy="184" r="9" fill="#3f6b25"/><circle cx="136" cy="188" r="4" fill="#5b2a6e"/><circle cx="160" cy="184" r="9" fill="#3f6b25"/><circle cx="163" cy="188" r="4" fill="#5b2a6e"/><circle cx="187" cy="184" r="9" fill="#3f6b25"/><circle cx="190" cy="188" r="4" fill="#5b2a6e"/><circle cx="214" cy="184" r="9" fill="#3f6b25"/><circle cx="217" cy="188" r="4" fill="#5b2a6e"/><circle cx="241" cy="184" r="9" fill="#3f6b25"/><circle cx="244" cy="188" r="4" fill="#5b2a6e"/>
-          <path d="M28 210h234" stroke="#8a5a2b" stroke-width="3"/><circle cx="38" cy="201" r="9" fill="#3f6b25"/><circle cx="41" cy="205" r="4" fill="#5b2a6e"/><circle cx="65" cy="201" r="9" fill="#3f6b25"/><circle cx="68" cy="205" r="4" fill="#5b2a6e"/><circle cx="92" cy="201" r="9" fill="#3f6b25"/><circle cx="95" cy="205" r="4" fill="#5b2a6e"/><circle cx="119" cy="201" r="9" fill="#3f6b25"/><circle cx="122" cy="205" r="4" fill="#5b2a6e"/><circle cx="146" cy="201" r="9" fill="#3f6b25"/><circle cx="149" cy="205" r="4" fill="#5b2a6e"/><circle cx="173" cy="201" r="9" fill="#3f6b25"/><circle cx="176" cy="205" r="4" fill="#5b2a6e"/><circle cx="200" cy="201" r="9" fill="#3f6b25"/><circle cx="203" cy="205" r="4" fill="#5b2a6e"/><circle cx="227" cy="201" r="9" fill="#3f6b25"/><circle cx="230" cy="205" r="4" fill="#5b2a6e"/><circle cx="254" cy="201" r="9" fill="#3f6b25"/><circle cx="257" cy="205" r="4" fill="#5b2a6e"/>
-          <path d="M560 149h150" stroke="#8a5a2b" stroke-width="3"/><circle cx="570" cy="140" r="9" fill="#3f6b25"/><circle cx="573" cy="144" r="4" fill="#5b2a6e"/><circle cx="597" cy="140" r="9" fill="#3f6b25"/><circle cx="600" cy="144" r="4" fill="#5b2a6e"/><circle cx="624" cy="140" r="9" fill="#3f6b25"/><circle cx="627" cy="144" r="4" fill="#5b2a6e"/><circle cx="651" cy="140" r="9" fill="#3f6b25"/><circle cx="654" cy="144" r="4" fill="#5b2a6e"/><circle cx="678" cy="140" r="9" fill="#3f6b25"/><circle cx="681" cy="144" r="4" fill="#5b2a6e"/><circle cx="705" cy="140" r="9" fill="#3f6b25"/><circle cx="708" cy="144" r="4" fill="#5b2a6e"/>
-          <path d="M546 166h178" stroke="#8a5a2b" stroke-width="3"/><circle cx="556" cy="157" r="9" fill="#3f6b25"/><circle cx="559" cy="161" r="4" fill="#5b2a6e"/><circle cx="583" cy="157" r="9" fill="#3f6b25"/><circle cx="586" cy="161" r="4" fill="#5b2a6e"/><circle cx="610" cy="157" r="9" fill="#3f6b25"/><circle cx="613" cy="161" r="4" fill="#5b2a6e"/><circle cx="637" cy="157" r="9" fill="#3f6b25"/><circle cx="640" cy="161" r="4" fill="#5b2a6e"/><circle cx="664" cy="157" r="9" fill="#3f6b25"/><circle cx="667" cy="161" r="4" fill="#5b2a6e"/><circle cx="691" cy="157" r="9" fill="#3f6b25"/><circle cx="694" cy="161" r="4" fill="#5b2a6e"/><circle cx="718" cy="157" r="9" fill="#3f6b25"/><circle cx="721" cy="161" r="4" fill="#5b2a6e"/>
-          <path d="M532 183h206" stroke="#8a5a2b" stroke-width="3"/><circle cx="542" cy="174" r="9" fill="#3f6b25"/><circle cx="545" cy="178" r="4" fill="#5b2a6e"/><circle cx="569" cy="174" r="9" fill="#3f6b25"/><circle cx="572" cy="178" r="4" fill="#5b2a6e"/><circle cx="596" cy="174" r="9" fill="#3f6b25"/><circle cx="599" cy="178" r="4" fill="#5b2a6e"/><circle cx="623" cy="174" r="9" fill="#3f6b25"/><circle cx="626" cy="178" r="4" fill="#5b2a6e"/><circle cx="650" cy="174" r="9" fill="#3f6b25"/><circle cx="653" cy="178" r="4" fill="#5b2a6e"/><circle cx="677" cy="174" r="9" fill="#3f6b25"/><circle cx="680" cy="178" r="4" fill="#5b2a6e"/><circle cx="704" cy="174" r="9" fill="#3f6b25"/><circle cx="707" cy="178" r="4" fill="#5b2a6e"/><circle cx="731" cy="174" r="9" fill="#3f6b25"/><circle cx="734" cy="178" r="4" fill="#5b2a6e"/>
-          <path d="M518 200h234" stroke="#8a5a2b" stroke-width="3"/><circle cx="528" cy="191" r="9" fill="#3f6b25"/><circle cx="531" cy="195" r="4" fill="#5b2a6e"/><circle cx="555" cy="191" r="9" fill="#3f6b25"/><circle cx="558" cy="195" r="4" fill="#5b2a6e"/><circle cx="582" cy="191" r="9" fill="#3f6b25"/><circle cx="585" cy="195" r="4" fill="#5b2a6e"/><circle cx="609" cy="191" r="9" fill="#3f6b25"/><circle cx="612" cy="195" r="4" fill="#5b2a6e"/><circle cx="636" cy="191" r="9" fill="#3f6b25"/><circle cx="639" cy="195" r="4" fill="#5b2a6e"/><circle cx="663" cy="191" r="9" fill="#3f6b25"/><circle cx="666" cy="195" r="4" fill="#5b2a6e"/><circle cx="690" cy="191" r="9" fill="#3f6b25"/><circle cx="693" cy="195" r="4" fill="#5b2a6e"/><circle cx="717" cy="191" r="9" fill="#3f6b25"/><circle cx="720" cy="195" r="4" fill="#5b2a6e"/><circle cx="744" cy="191" r="9" fill="#3f6b25"/><circle cx="747" cy="195" r="4" fill="#5b2a6e"/>
-          <path id="weg" d="M0 140Q180 60 400 140T800 110" fill="none" stroke="#d8c9a3" stroke-width="6"/>
+          <path d="M168 112v-24h36v24zM204 112V72h15v40z" fill="#e9b978"/>
+          <path d="M164 88l22-14 22 14zM201 72l11-11 11 11z" fill="#a8432a"/>
+
+          <!-- Kurviger Weg von links nach rechts (Serpentine) -->
+          <path id="weg"
+                d="M -25 138
+                   C 120 132, 330 124, 345 166
+                   C 360 206, 65 202, 55 244
+                   C 45 284, 315 282, 445 314"
+                fill="none" stroke="#d8c9a3" stroke-width="26" stroke-linecap="round"/>
+
+          <!-- Mittellinie -->
+          <path d="M -25 138
+                   C 120 132, 330 124, 345 166
+                   C 360 206, 65 202, 55 244
+                   C 45 284, 315 282, 445 314"
+                fill="none" stroke="#fffaf0" stroke-width="2.5" stroke-dasharray="9 9" opacity=".75"/>
+
+          <!-- Aktiver Fortschritt -->
+          <path id="weg-aktiv"
+                d="M -25 138
+                   C 120 132, 330 124, 345 166
+                   C 360 206, 65 202, 55 244
+                   C 45 284, 315 282, 445 314"
+                fill="none" stroke="#7a1f2b" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Auto: Fahrer (Glatze + 2-Wochen-Bart) + Beifahrer -->
           <g id="auto">
-            <g fill="#f1c27d"><circle cx="88" cy="36" r="15"/><circle cx="128" cy="36" r="15"/></g>
-            <path d="M73 34q3-22 30-10l-4 8q-12-8-26 2z" fill="#4a2c17"/><path d="M113 32q6-24 31-5v8q-14-12-31-3z" fill="#222"/>
-            <g fill="#222"><circle cx="94" cy="36" r="2.5"/><circle cx="134" cy="36" r="2.5"/></g>
-            <path d="M91 43q5 4 10 0M131 43q5 4 10 0" stroke="#7a1f2b" stroke-width="2" fill="none"/>
-            <path d="M76 60v-6q12-10 24 0v6zM116 60v-6q12-10 24 0v6z" fill="#fff"/>
-            <path d="M152 60l-8-28" stroke="#444" stroke-width="5"/>
-            <path d="M12 92V68q4-10 30-10h120q42 4 46 22v12z" fill="#1565c0"/>
-            <path d="M14 76h192" stroke="#fff" stroke-width="3"/>
-            <circle cx="201" cy="70" r="6" fill="#ffe082"/>
-            <g fill="#222" stroke="#ddd" stroke-width="7"><circle cx="54" cy="93" r="19"/><circle cx="168" cy="93" r="19"/></g>
+            <g id="auto-drehung">
+              <ellipse cx="110" cy="112" rx="95" ry="11" fill="rgba(0,0,0,.25)"/>
+
+              <!-- Beifahrer hinten -->
+              <circle cx="128" cy="36" r="15" fill="#f1c27d"/>
+              <path d="M113 32q6-24 31-5v8q-14-12-31-3z" fill="#222"/>
+              <circle cx="134" cy="36" r="2.5" fill="#222"/>
+              <path d="M131 43q5 4 10 0" stroke="#7a1f2b" stroke-width="2" fill="none"/>
+              <path d="M116 60v-6q12-10 24 0v6z" fill="#fff"/>
+
+              <!-- Fahrer: Glatze + 2-Wochen-Bart -->
+              <circle cx="88" cy="36" r="15" fill="#f1c27d"/>
+              <ellipse cx="84" cy="25" rx="6" ry="2.5" fill="#fff" opacity=".45" transform="rotate(-18 84 25)"/>
+              <path d="M74 39q1 13 14 14t14-12q-2 7-7 9t-7 0-7-2-7-9z" fill="#3a281d" opacity=".72"/>
+              <path d="M76 42q4 6 12 6t12-5" fill="none" stroke="#2c1e16" stroke-width="3.2" stroke-linecap="round" opacity=".55" stroke-dasharray="1.8 2.8"/>
+              <path d="M84 44h8" stroke="#2c1e16" stroke-width="2.2" stroke-linecap="round" opacity=".6" stroke-dasharray="1.5 2.2"/>
+              <circle cx="94" cy="36" r="2.5" fill="#222"/>
+              <path d="M91 43q5 3 10 0" stroke="#7a1f2b" stroke-width="2" fill="none"/>
+              <path d="M76 60v-6q12-10 24 0v6z" fill="#fff"/>
+
+              <!-- Karosserie -->
+              <path d="M152 60l-8-28" stroke="#444" stroke-width="5"/>
+              <path d="M12 92V68q4-10 30-10h120q42 4 46 22v12z" fill="#1565c0"/>
+              <path d="M14 76h192" stroke="#fff" stroke-width="3"/>
+              <circle cx="201" cy="70" r="6" fill="#ffe082"/>
+              <g fill="#222" stroke="#ddd" stroke-width="7">
+                <circle cx="54" cy="93" r="19"/>
+                <circle cx="168" cy="93" r="19"/>
+              </g>
+            </g>
           </g>
         </svg>
       </div>
@@ -277,14 +310,11 @@
     </div>
 
     <div class="box">
-      <!-- HIER DEINEN TEXT EINFÜGEN (Zeilenumbrüche werden übernommen) -->
       <div id="text">Sicherheitsfehler gibt es hier natürlich keine.
 Dafür aber ein phänomenales Weihnachtsgeschenk!
 Ich habe es dir zwar schon letztes Jahr gegeben, aber diesmal ist es <b>besser, schneller und schöner</b>.
 Jetzt kannst du endlich all deine unzähligen Restaurants speichern und mit deinen Liebsten teilen!
 Ich wünsche dir viel Spass mit deiner eigenen Website und vor allem schöne Weihnachten.</div>
-
-      <!-- HIER DEINEN LINK EINFÜGEN: das # ersetzen -->
       <a class="knopf" href="#" target="_blank" rel="noopener">mapetta</a>
     </div>
   </main>
@@ -320,27 +350,52 @@ Ich wünsche dir viel Spass mit deiner eigenen Website und vor allem schöne Wei
   setTimeout(() => {
     popup.style.display = 'none';
     document.getElementById('seite').style.display = 'block';
+    initWeg();
     fahren();
   }, 11000);
 
   const fahrt = document.getElementById('fahrt');
   const auto = document.getElementById('auto');
+  const autoDrehung = document.getElementById('auto-drehung');
   const weg = document.getElementById('weg');
+  const wegAktiv = document.getElementById('weg-aktiv');
+  let wegLaenge = 0;
   let ticking = false;
 
+  function initWeg() {
+    wegLaenge = weg.getTotalLength();
+    if (wegLaenge) {
+      wegAktiv.style.strokeDasharray = wegLaenge;
+      wegAktiv.style.strokeDashoffset = wegLaenge;
+    }
+  }
+
   function fahren() {
+    if (!wegLaenge) initWeg();
     const strecke = fahrt.offsetHeight - document.documentElement.clientHeight;
-    if (strecke <= 0) return;
+    if (strecke <= 0 || !wegLaenge) return;
+
     const p = Math.min(1, Math.max(0, -fahrt.getBoundingClientRect().top / strecke));
-    const lang = weg.getTotalLength();
-    if (!lang) return;
-    const l = lang * (0.04 + p * 0.92);
-    const a = weg.getPointAtLength(l - 4);
-    const b = weg.getPointAtLength(l + 4);
-    const winkel = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    const l = wegLaenge * (0.04 + p * 0.92);
+    wegAktiv.style.strokeDashoffset = String(wegLaenge * (1 - p));
+
+    const a = weg.getPointAtLength(Math.max(0, l - 6));
+    const b = weg.getPointAtLength(Math.min(wegLaenge, l + 6));
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
     const m = weg.getPointAtLength(l);
-    const k = window.innerWidth < 600 ? 0.36 : 0.28;
-    auto.setAttribute('transform', `translate(${m.x} ${m.y}) rotate(${winkel}) scale(${k}) translate(-110 -112)`);
+
+    // Richtung spiegeln, wenn das Auto in den Kehren nach links fährt
+    const nachLinks = dx < 0;
+    const winkel = nachLinks
+      ? Math.atan2(-dy, -dx) * 180 / Math.PI * 0.35
+      : Math.atan2(dy, dx) * 180 / Math.PI * 0.35;
+
+    const scaleX = nachLinks ? -0.34 : 0.34;
+    const scaleY = 0.34;
+
+    auto.setAttribute('transform', `translate(${m.x} ${m.y}) rotate(${winkel})`);
+    autoDrehung.setAttribute('transform', `scale(${scaleX} ${scaleY}) translate(-110 -96)`);
   }
 
   addEventListener('scroll', () => {
@@ -352,7 +407,7 @@ Ich wünsche dir viel Spass mit deiner eigenen Website und vor allem schöne Wei
       ticking = true;
     }
   }, { passive: true });
-  addEventListener('resize', fahren);
+  addEventListener('resize', () => { initWeg(); fahren(); });
 </script>
 </body>
 </html>
